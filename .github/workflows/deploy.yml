@@ -8,7 +8,7 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
@@ -21,7 +21,7 @@ jobs:
         run: composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader
 
       - name: Package release artifact
-        run: tar --exclude='.git' --exclude='.github' --exclude='node_modules' --exclude='.env' -czf release.tar.gz .
+        run: tar --exclude='.git' --exclude='.github' --exclude='node_modules' --exclude='.env' -czf /tmp/release.tar.gz -C . .
 
       - name: Upload artifact to server
         uses: appleboy/scp-action@v0.1.7
@@ -29,8 +29,9 @@ jobs:
           host: ${{ secrets.SERVER_HOST }}
           username: ${{ secrets.SERVER_USER }}
           key: ${{ secrets.SERVER_SSH_KEY }}
-          source: "release.tar.gz"
+          source: "/tmp/release.tar.gz"
           target: "/tmp/"
+
 
       - name: Deploy over SSH
         uses: appleboy/ssh-action@v1.2.0
