@@ -45,7 +45,7 @@ jobs:
             mkdir -p /var/www/littleorange
             tar --exclude='.env' -xzf /tmp/release.tar.gz -C /var/www/littleorange
             rm -f /tmp/release.tar.gz
-            chown -R littleorange:www-data /var/www/littleorange/storage /var/www/littleorange/bootstrap/cache
+            sudo chown -R littleorange:www-data /var/www/littleorange
             chmod -R 775 /var/www/littleorange/storage /var/www/littleorange/bootstrap/cache
             php /var/www/littleorange/artisan migrate --force
             php /var/www/littleorange/artisan config:cache
